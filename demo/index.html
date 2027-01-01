@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mahtab Ramadan widgets</title>
+<title>Mahtab: Ramadan calendar, iftar countdown and prayer times for the web</title>
+<meta name="description" content="A JavaScript package with a Ramadan calendar, sehri and iftar countdown, prayer times and reminders. Web components, React hooks and shadcn/ui.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap">
 <style>
@@ -34,11 +35,15 @@ pre{margin:20px 0 0;padding:20px;border-radius:16px;background:#1f1630;color:#ef
 .own b{font-weight:600;font-variant-numeric:tabular-nums}
 mahtab-times{width:100%;--mahtab-times-width:none}mahtab-mini-calendar{width:100%}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 64px;align-items:center;margin-bottom:36px}mahtab-mini-calendar{margin:auto}
-@media(max-width:800px){.hero .pair,.two,.top{grid-template-columns:minmax(0,1fr)}mahtab-times{margin:auto}}
+.nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-bottom:clamp(28px,4vw,52px);font-weight:600}
+.nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.nav span{margin-inline-end:auto;font-size:20px}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.start h3{margin:0;font-size:20px;font-weight:600}.start pre{margin-top:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){.nav span{width:100%}.start{grid-template-columns:minmax(0,1fr)}.hero .pair,.two,.top{grid-template-columns:minmax(0,1fr)}mahtab-times{margin:auto}}
 </style>
 </head>
 <body>
 <header class="band hero"><div class="in">
+  <nav class="nav" aria-label="Site"><span lang="bn">মাহতাব</span><a href="#install">Install</a><a href="shadcn/">shadcn/ui version</a><a href="https://github.com/Xeron07/mahtab">GitHub</a></nav>
   <div class="top">
   <div>
     <h1>Mahtab brings Ramadan to any web page</h1>
@@ -54,6 +59,25 @@ mahtab-times{width:100%;--mahtab-times-width:none}mahtab-mini-calendar{width:100
 </div></header>
 
 <main>
+<section class="band" id="install"><div class="in">
+  <h2>Add it to your site</h2>
+  <p class="note">Every option is described in the <a href="https://github.com/Xeron07/mahtab#readme" style="color:inherit">documentation</a>.</p>
+  <div class="start">
+    <div><h3>With npm</h3><pre><code>npm install mahtab
+
+import { init } from 'mahtab/ui';
+init();</code></pre></div>
+    <div><h3>In plain HTML</h3><pre><code>&lt;script src="https://unpkg.com/mahtab"&gt;&lt;/script&gt;
+
+&lt;mahtab-times&gt;&lt;/mahtab-times&gt;
+&lt;mahtab-calendar&gt;&lt;/mahtab-calendar&gt;</code></pre></div>
+    <div><h3>With shadcn/ui</h3><pre><code>npm install mahtab
+
+npx shadcn@latest add \
+  ./node_modules/mahtab/shadcn/mahtab.json</code></pre></div>
+  </div>
+</div></section>
+
 <section class="band"><div class="in">
   <h2>The whole month, with each night's moon</h2>
   <p class="note">Choose a day for all of its prayer times, or a city for its own timetable.</p>

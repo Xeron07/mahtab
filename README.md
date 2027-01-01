@@ -1,11 +1,13 @@
 # Mahtab · মাহতাব
 
+[Website and live demo](https://xeron07.github.io/mahtab/) · [shadcn/ui demo](https://xeron07.github.io/mahtab/shadcn/)
+
 *Moonlight.* A Ramadan calendar, sehri and iftar countdown, prayer times and reminders for any frontend.
 
 - **Drop-in widgets.** Web components, so they work in React, Vue, Svelte, Angular or plain HTML.
 - **Headless core.** Typed data and events with no DOM, for drawing your own design.
-- **Works offline.** Times are calculated on the device. No API, no key, and coordinates are never sent anywhere.
-- **Honest dates.** Ramadan is marked "expected" until you confirm the announced date.
+- **Works offline.** Times are calculated on the device, and coordinates are never sent anywhere. The only request is for a small file of announced dates, which you can [host yourself or switch off](#announced-dates).
+- **Honest dates.** Ramadan is marked "expected" until the moon sighting is announced. Then every site updates by itself.
 - English and বাংলা, light and dark, keyboard and screen-reader friendly.
 
 ## Quick start
@@ -29,10 +31,10 @@ init(); // registers the elements and turns on soft reminders
 <mahtab-prayers></mahtab-prayers>                  <!-- today's prayer times -->
 ```
 
-Without a bundler, `dist/mahtab.global.js` registers the elements itself and exposes `window.Mahtab`:
+Without a bundler, one script registers the elements itself and exposes `window.Mahtab`:
 
 ```html
-<script src="mahtab.global.js"></script>
+<script src="https://unpkg.com/mahtab"></script>
 <mahtab-calendar></mahtab-calendar>
 ```
 
@@ -238,6 +240,18 @@ npm test
 
 ```bash
 npm run demo
+```
+
+`npm run site` builds the website into `site/`: the demo, the shadcn example and the date file. A push to `main` puts it on GitHub Pages.
+
+To release, raise the version and publish. The checks, tests and build run first.
+
+```bash
+npm version minor
+```
+
+```bash
+npm publish
 ```
 
 | Folder | Role |

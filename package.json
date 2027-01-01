@@ -23,7 +23,7 @@
     "type": "git",
     "url": "git+https://github.com/Xeron07/mahtab.git"
   },
-  "homepage": "https://github.com/Xeron07/mahtab#readme",
+  "homepage": "https://xeron07.github.io/mahtab/",
   "bugs": "https://github.com/Xeron07/mahtab/issues",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -84,7 +84,8 @@
     "test": "vitest run",
     "demo": "npm run build && npx --yes serve .",
     "prepublishOnly": "node scripts/check-dates.mjs --release && npm run typecheck && npm test && npm run build",
-    "check:dates": "node scripts/check-dates.mjs"
+    "check:dates": "node scripts/check-dates.mjs",
+    "site": "npm run build && npm run build --prefix examples/shadcn && node scripts/build-site.mjs"
   },
   "dependencies": {
     "adhan": "^4.4.6"

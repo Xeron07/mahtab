@@ -2,3 +2,4 @@ node_modules
 dist
 *.tgz
 shadcn/mahtab.json
+site
