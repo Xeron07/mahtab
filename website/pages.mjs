@@ -1,4 +1,4 @@
-/** Navigation, and the order of the previous and next links. `file` is a page in docs/. */
+/** Navigation, and the order of the previous and next links. A page is docs/<slug>.md unless it names a `file`. */
 export const groups = [
   { title: null, pages: [
     { slug: '', title: 'Overview' },
@@ -24,6 +24,9 @@ export const groups = [
     { slug: 'announced-dates', title: 'Announced dates' },
     { slug: 'location', title: 'Location' },
     { slug: 'accuracy', title: 'Accuracy' },
+  ] },
+  { title: 'Community', pages: [
+    { slug: 'contributing', title: 'Contributing', file: 'CONTRIBUTING.md' },
   ] },
 ];
 export const pages = groups.flatMap((group) => group.pages);

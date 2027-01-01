@@ -9,6 +9,7 @@ const root = new URL('../', import.meta.url);
 const site = new URL('site/', root);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 const repository = 'https://github.com/Xeron07/mahtab';
+const address = 'https://xeron07.github.io/mahtab/';
 const theme = 'github-dark-default';
 const highlighter = await createHighlighter({ themes: [theme], langs: ['bash', 'css', 'html', 'js', 'json', 'jsx'] });
 
@@ -87,18 +88,29 @@ function overview(source) {
 
 const navigation = (current) => groups.map(({ title, pages: list }) => `${title ? `<h2>${title}</h2>` : ''}<ul>${list.map(({ slug, title: name }) => `<li><a href="/${slug && `${slug}/`}"${slug === current ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul>`).join('');
 
-function layout({ slug, title }, { html, headings }, description) {
+const fileOf = ({ slug, file }) => file ?? `docs/${slug}.md`;
+
+function layout({ slug, title, file }, { html, headings }, description) {
   const index = pages.findIndex((page) => page.slug === slug);
   const [previous, next] = [pages[index - 1], pages[index + 1]];
   const link = (page, label, rel) => (page ? `<a rel="${rel}" href="/${page.slug && `${page.slug}/`}"><small>${label}</small>${page.title}</a>` : '<span></span>');
   const toc = headings.length > 1 ? `<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>${headings.map(({ id, html: text, depth }) => `<li class="d${depth}"><a href="#${id}">${text.replace(/<\/?a[^>]*>/g, '')}</a></li>`).join('')}</ul></nav>` : '';
+  const pageTitle = slug ? `${title} - Mahtab` : 'Mahtab: Ramadan calendar, iftar countdown and prayer times for the web';
   const page = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${slug ? `${title} - Mahtab` : 'Mahtab: Ramadan calendar, iftar countdown and prayer times for the web'}</title>
+<title>${pageTitle}</title>
 <meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${address}${slug && `${slug}/`}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${pageTitle}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:url" content="${address}${slug && `${slug}/`}">
+<meta property="og:image" content="${address}preview.png">
+<meta property="og:image:alt" content="Mahtab's iftar countdown under an evening sky">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap">
@@ -118,7 +130,7 @@ function layout({ slug, title }, { html, headings }, description) {
 <div class="shell">
   <nav class="side" id="side" popover aria-label="Documentation">${navigation(slug)}</nav>
   <main id="main"><article>${html}</article>
-    <footer>${slug ? `<a class="edit" href="${repository}/edit/main/docs/${slug}.md">Edit this page</a>` : ''}<nav class="pager" aria-label="Previous and next page">${link(previous, 'Previous', 'prev')}${link(next, 'Next', 'next')}</nav></footer>
+    <footer>${slug ? `<a class="edit" href="${repository}/edit/main/${fileOf({ slug, file })}">Edit this page</a>` : ''}<nav class="pager" aria-label="Previous and next page">${link(previous, 'Previous', 'prev')}${link(next, 'Next', 'next')}</nav></footer>
   </main>
   ${slug ? toc || '<div class="toc"></div>' : ''}
 </div>
@@ -135,7 +147,7 @@ await rm(site, { recursive: true, force: true });
 await mkdir(site, { recursive: true });
 const index = [];
 for (const page of pages) {
-  const source = page.slug ? renderMarkdown(await read(`docs/${page.slug}.md`)) : { html: overview(await read('website/overview.html')), headings: [] };
+  const source = page.slug ? renderMarkdown(await read(fileOf(page))) : { html: overview(await read('website/overview.html')), headings: [] };
   const description = plain(/class="description">([\s\S]*?)<\/p>/.exec(source.html)?.[1] ?? '');
   const folder = new URL(page.slug ? `${page.slug}/` : './', site);
   await mkdir(folder, { recursive: true });
@@ -158,6 +170,8 @@ await cp(new URL('website/site.css', root), new URL('site.css', site));
 const script = await read('website/site.js');
 await writeFile(new URL('site.js', site), script.replace('/* palettes */ {}', JSON.stringify(Object.fromEntries(Object.entries(palettes).map(([name, css]) => [name, Object.fromEntries([...css.matchAll(/(--[\w-]+): ([^;]+);/g)].map(([, key, value]) => [key, value]))])))));
 await cp(new URL('website/icon.svg', root), new URL('icon.svg', site));
+await cp(new URL('website/preview.png', root), new URL('preview.png', site));
+await writeFile(new URL('sitemap.xml', site), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages.map(({ slug }) => slug && `${slug}/`), 'shadcn/'].map((path) => `<url><loc>${address}${path}</loc></url>`).join('')}</urlset>\n`);
 await cp(new URL('dist/mahtab.global.js', root), new URL('mahtab.global.js', site));
 await cp(new URL('dates/ramadan.json', root), new URL('ramadan.json', site));
 await cp(new URL('examples/shadcn/dist/', root), new URL('shadcn/', site), { recursive: true });

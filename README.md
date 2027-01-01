@@ -1,5 +1,9 @@
 # Mahtab · মাহতাব
 
+[![npm version](https://img.shields.io/npm/v/mahtab)](https://www.npmjs.com/package/mahtab) [![Tests](https://github.com/Xeron07/mahtab/actions/workflows/test.yml/badge.svg)](https://github.com/Xeron07/mahtab/actions/workflows/test.yml) [![MIT licence](https://img.shields.io/npm/l/mahtab)](https://github.com/Xeron07/mahtab/blob/main/LICENSE)
+
+[![Mahtab's iftar countdown under an evening sky](https://xeron07.github.io/mahtab/preview.png)](https://xeron07.github.io/mahtab/)
+
 **[Documentation and live demos](https://xeron07.github.io/mahtab/)**
 
 *Moonlight.* A Ramadan calendar, sehri and iftar countdown, prayer times and reminders for any frontend.
@@ -90,44 +94,16 @@ import { Toaster } from '@/components/ui/sonner';
 - [React and shadcn/ui](https://xeron07.github.io/mahtab/react/)
 - [Announced dates](https://xeron07.github.io/mahtab/announced-dates/) and [accuracy](https://xeron07.github.io/mahtab/accuracy/)
 
-## Development
+## Contributing
 
-```bash
-npm test
-```
+Everyone is welcome, including first-time contributors. Good places to start:
 
-```bash
-npm run demo
-```
+- Pick a [good first issue](https://github.com/Xeron07/mahtab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Compare the times for your city with your official timetable, and [report a difference](https://github.com/Xeron07/mahtab/issues/new/choose).
+- Ask a question or show what you built in [Discussions](https://github.com/Xeron07/mahtab/discussions).
 
-`npm run site` builds the website into `site/` from `docs/`, `website/`, the shadcn example and the date file. A push to `main` puts it on GitHub Pages.
+The [contributing guide](https://github.com/Xeron07/mahtab/blob/main/CONTRIBUTING.md) explains the setup and where things are. Maintainers have [their own notes](https://github.com/Xeron07/mahtab/blob/main/MAINTAINING.md).
 
-### After the moon sighting
+## Licence
 
-Edit [`dates/ramadan.json`](https://github.com/Xeron07/mahtab/edit/main/dates/ramadan.json) after the announcement and commit to `main`; GitHub Pages serves it at <https://xeron07.github.io/mahtab/ramadan.json>. `npm run check:dates` catches mistakes first. The address is `officialSource` in `src/core/feed.ts`. Renaming the repository or account would break it for every installed copy.
-
-### Releasing
-
-Raise the version and publish. The checks, tests and build run first.
-
-```bash
-npm version minor
-```
-
-```bash
-npm publish
-```
-
-| Folder | Role |
-| --- | --- |
-| `src/core/client.ts` | Facade: the one object developers use |
-| `src/core/prayer-engine.ts` | Adapter over `adhan`, and rounding |
-| `src/core/regions.ts` | Strategy table: method per time zone |
-| `src/core/ramadan.ts` | Expected and confirmed seasons |
-| `src/core/reminders.ts` | Pure reminder planner, and the "already shown" log |
-| `src/core/emitter.ts` | Typed observer |
-| `src/react/` | Provider and hooks |
-| `shadcn/components/` | Source of the shadcn/ui components |
-| `src/ui/base.ts` | Template method shared by every element |
-
-MIT
+[MIT](https://github.com/Xeron07/mahtab/blob/main/LICENSE)

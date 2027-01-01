@@ -1,0 +1,32 @@
+name: Wrong time or date
+description: A prayer, sehri or iftar time, or a Ramadan date, differs from your official timetable
+labels: [accuracy]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: City and country
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      placeholder: 2027-02-20
+    validations: { required: true }
+  - type: textarea
+    id: times
+    attributes:
+      label: What Mahtab shows, and what is correct
+      placeholder: "Iftar: Mahtab 5:58 pm, timetable 6:00 pm"
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      label: Link to the official timetable or announcement
+      description: We need a source to change a time.
+    validations: { required: true }
+  - type: textarea
+    id: config
+    attributes:
+      label: Your init() settings, if you changed any
+      render: js

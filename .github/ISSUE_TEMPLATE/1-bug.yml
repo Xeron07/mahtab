@@ -1,0 +1,26 @@
+name: Bug
+description: Something does not work or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Say what you expected too. Screenshots help.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Code or steps that show it
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Mahtab version
+      placeholder: 0.8.0
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and framework
+      placeholder: Safari 18 on iPhone, Next.js 16

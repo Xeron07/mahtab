@@ -12,6 +12,7 @@ permissions:
 concurrency: pages
 jobs:
   deploy:
+    if: github.repository == 'Xeron07/mahtab' # not in forks
     runs-on: ubuntu-latest
     environment:
       name: github-pages
