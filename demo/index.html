@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahtab Ramadan widgets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150f20);--ink:light-dark(#241c33,#f3eff9);--soft:light-dark(#655d74,#b3a9c4);--plum:#33214f;--rose:light-dark(#f9dfd6,#3a2136);--line:light-dark(#e3dfea,#3b3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Hind Siliguri',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;font-weight:600;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:62ch}
+.lead{margin:16px 0 26px;font-size:19px}
+.hero{background:var(--plum);color:#fff}
+.hero .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px 64px;align-items:center}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+fieldset label{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;font-size:16px}
+select{font:inherit;font-size:16px;min-height:44px;border:1px solid #7d6b9c;border-radius:12px;background:#432f63;color:#fff;padding:0 12px;width:100%;max-width:300px}
+.note{color:var(--soft);margin-bottom:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rose{background:var(--rose)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.try{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.try:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #7c8cf0;outline-offset:2px}
+pre{margin:20px 0 0;padding:20px;border-radius:16px;background:#1f1630;color:#efe9fa;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.own{margin-top:20px;font-size:clamp(24px,3.6vw,38px);line-height:1.25;font-weight:300;max-width:none}
+.own b{font-weight:600;font-variant-numeric:tabular-nums}
+mahtab-times{width:100%;--mahtab-times-width:none}mahtab-mini-calendar{width:100%}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 64px;align-items:center;margin-bottom:36px}mahtab-mini-calendar{margin:auto}
+@media(max-width:800px){.hero .pair,.two,.top{grid-template-columns:minmax(0,1fr)}mahtab-times{margin:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <div class="top">
+  <div>
+    <h1>Mahtab brings Ramadan to any web page</h1>
+    <p class="lead">Countdown, calendar, prayer times and gentle reminders. Pick a moment, real or simulated, and every widget here follows.</p>
+  </div>
+    <fieldset>
+      <label for="moment">Moment <select id="moment"><option value="now">Right now</option><option value="2027-02-20T04:20:00">20 Feb, before sehri ends</option><option value="2027-02-20T12:40:00">20 Feb, midday</option><option value="2027-02-20T17:30:00" selected>20 Feb, before iftar</option><option value="2027-02-20T21:30:00">20 Feb, after iftar</option></select></label>
+      <label for="lang">Language <select id="lang"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+      <label for="mode">Widgets <select id="mode"><option value="auto">Follow device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </fieldset>
+  </div>
+  <mahtab-times></mahtab-times>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>The whole month, with each night's moon</h2>
+  <p class="note">Choose a day for all of its prayer times, or a city for its own timetable.</p>
+  <mahtab-calendar></mahtab-calendar>
+</div></section>
+
+<section class="band hero"><div class="in pair">
+  <div>
+    <h2>The same month, pocket size</h2>
+    <p class="lead">Made for sidebars and small popups. Choose a day to see its sehri and iftar.</p>
+    <mahtab-calendar-button mini theme="dark">Open mini calendar</mahtab-calendar-button>
+  </div>
+  <mahtab-mini-calendar></mahtab-mini-calendar>
+</div></section>
+
+<section class="band rose"><div class="in">
+  <h2>Prayer times for today</h2>
+  <p class="note">Each one has the colours of its hour. The current prayer is outlined and the next one is counted down.</p>
+  <mahtab-prayers></mahtab-prayers>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2>Popups when space is short</h2>
+    <p class="note">Use the buttons as they are, put your own words inside, or open a popup from code.</p>
+    <div class="row"><mahtab-calendar-button></mahtab-calendar-button><mahtab-times-button></mahtab-times-button><button class="try" id="own" type="button">Your own button</button></div>
+  </div>
+  <div>
+    <h2>Reminders, soft or hard</h2>
+    <p class="note">Soft ones slide in and leave. Hard ones wait for an answer, and stay off until you enable them.</p>
+    <div class="row"><button class="try" id="soft" type="button">Show soft reminder</button><button class="try" id="hard" type="button">Show hard reminder</button></div>
+  </div>
+</div></section>
+
+<section class="band rose"><div class="in">
+  <h2>Or take the data and draw it yourself</h2>
+  <p class="note">This sentence is plain HTML, filled from one snapshot object each second.</p>
+  <p class="own" id="line"></p>
+  <pre><code>const mahtab = createMahtab({ location: 'dhaka' });
+
+mahtab.on('tick', ({ fasting, nextPrayer, today }) =&gt; {
+  // fasting.phase, fasting.next.at, fasting.progress, today.iftar …
+});
+mahtab.on('reminder', ({ event, level, remainingMs }) =&gt; { /* your design */ });</code></pre>
+</div></section>
+</main>
+
+<script src="../dist/mahtab.global.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  // A simulated clock keeps running from the chosen Dhaka moment.
+  const clock = () => {
+    const { value } = $('moment');
+    const shift = value === 'now' ? 0 : new Date(`${value}+06:00`) - Date.now();
+    return () => new Date(Date.now() + shift);
+  };
+  const client = Mahtab.init({ location: 'dhaka', persist: false, now: clock() });
+  $('moment').onchange = () => client.configure({ now: clock() });
+  $('lang').onchange = (e) => client.configure({ locale: e.target.value });
+  // "Follow device" also respects a data-theme set on the page itself.
+  const applyTheme = () => {
+    const { value } = $('mode');
+    client.configure({ theme: value === 'auto' ? document.documentElement.dataset.theme || 'auto' : value });
+  };
+  $('mode').onchange = applyTheme;
+  const themeWatch = new MutationObserver(applyTheme);
+  themeWatch.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  applyTheme();
+  $('soft').onclick = () => client.previewReminder('soft', 'iftar');
+  $('hard').onclick = () => client.previewReminder('hard', 'sehri');
+  $('own').onclick = () => Mahtab.openCalendar();
+  const show = () => {
+    const { fasting, nextPrayer, daysUntilRamadan } = client.getSnapshot();
+    const { format } = client;
+    const b = document.createElement('b');
+    const target = fasting.next ?? nextPrayer;
+    b.textContent = format.duration(target.remainingMs);
+    const tail = fasting.next ? `, on day ${fasting.day.ramadanDay} of Ramadan.` : `, and Ramadan is ${daysUntilRamadan} days away.`;
+    const name = format.labels[target.name];
+    if (client.getConfig().locale === 'bn') $('line').replaceChildren(`${name} ${format.time(target.at)}, বাকি `, b);
+    else $('line').replaceChildren(`${name} at ${format.time(target.at)}, in `, b, tail);
+  };
+  client.on('tick', show);
+  show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn's stock neutral theme */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0); --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0); --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0); --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0);
+}
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0); --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0); --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0); --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0); --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0); --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0); --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0); --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%); --input: oklch(1 0 0 / 15%); --ring: oklch(0.556 0 0);
+}
+/* Moonlight: a theme for this demo. Paste these over your own tokens if you like it. */
+.moonlight {
+  --radius: 1rem;
+  --background: oklch(0.975 0.012 300); --foreground: oklch(0.24 0.05 295);
+  --card: oklch(1 0 0); --card-foreground: oklch(0.24 0.05 295);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.24 0.05 295);
+  --primary: oklch(0.36 0.12 292); --primary-foreground: oklch(0.985 0.01 300);
+  --secondary: oklch(0.94 0.025 298); --secondary-foreground: oklch(0.3 0.09 292);
+  --muted: oklch(0.96 0.016 300); --muted-foreground: oklch(0.49 0.04 295);
+  --accent: oklch(0.94 0.025 298); --accent-foreground: oklch(0.3 0.09 292);
+  --border: oklch(0.91 0.018 300); --input: oklch(0.87 0.025 300); --ring: oklch(0.6 0.12 292);
+}
+.dark.moonlight {
+  --background: oklch(0.17 0.035 290); --foreground: oklch(0.96 0.012 300);
+  --card: oklch(0.22 0.045 290); --card-foreground: oklch(0.96 0.012 300);
+  --popover: oklch(0.22 0.045 290); --popover-foreground: oklch(0.96 0.012 300);
+  --primary: oklch(0.85 0.075 300); --primary-foreground: oklch(0.22 0.06 292);
+  --secondary: oklch(0.3 0.055 290); --secondary-foreground: oklch(0.96 0.012 300);
+  --muted: oklch(0.27 0.05 290); --muted-foreground: oklch(0.75 0.035 300);
+  --accent: oklch(0.31 0.06 290); --accent-foreground: oklch(0.96 0.012 300);
+  --border: oklch(0.33 0.05 290); --input: oklch(0.38 0.055 290); --ring: oklch(0.65 0.1 295);
+}
+@theme inline {
+  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --animate-mahtab-twinkle: mahtab-twinkle 4s ease-in-out infinite; --animate-mahtab-breathe: mahtab-breathe 5s ease-in-out infinite; --animate-mahtab-drift: mahtab-drift 90s linear infinite; --animate-mahtab-shimmer: mahtab-shimmer 6s ease-in-out infinite; --animate-mahtab-tick: mahtab-tick 0.35s ease-out;
+  @keyframes mahtab-twinkle {
+  50% {
+    opacity: 0.25;
+    }
+  }
+  @keyframes mahtab-breathe {
+  50% {
+    transform: scale(1.14);
+    opacity: 0.7;
+    }
+  }
+  @keyframes mahtab-drift {
+  from {
+    transform: translateX(-30cqw);
+    }
+  to {
+    transform: translateX(110cqw);
+    }
+  }
+  @keyframes mahtab-shimmer {
+  50% {
+    transform: scaleX(1.5);
+    opacity: 0.35;
+    }
+  }
+  @keyframes mahtab-tick {
+  from {
+    transform: translateY(0.12em);
+    opacity: 0.35;
+    }
+  }
+}
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}

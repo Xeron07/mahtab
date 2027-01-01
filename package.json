@@ -1,0 +1,111 @@
+{
+  "name": "mahtab",
+  "version": "0.8.0",
+  "description": "Ramadan calendar, sehri & iftar countdown, prayer times and reminders for any frontend. Drop-in web components plus a headless, typed core.",
+  "keywords": [
+    "ramadan",
+    "ramadan-calendar",
+    "iftar",
+    "sehri",
+    "suhoor",
+    "prayer-times",
+    "salah",
+    "bangladesh",
+    "dhaka",
+    "web-components",
+    "react",
+    "shadcn",
+    "shadcn-ui"
+  ],
+  "license": "MIT",
+  "author": "Md. Minhaz Uddin (https://github.com/Xeron07)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xeron07/mahtab.git"
+  },
+  "homepage": "https://github.com/Xeron07/mahtab#readme",
+  "bugs": "https://github.com/Xeron07/mahtab/issues",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/mahtab.global.js",
+  "jsdelivr": "./dist/mahtab.global.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./ui": {
+      "import": {
+        "types": "./dist/ui.d.ts",
+        "default": "./dist/ui.js"
+      },
+      "require": {
+        "types": "./dist/ui.d.cts",
+        "default": "./dist/ui.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./shadcn.json": "./shadcn/mahtab.json",
+    "./global": "./dist/mahtab.global.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/mahtab.global.js"
+  ],
+  "files": [
+    "dist",
+    "shadcn/mahtab.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "npm run build && npx --yes serve .",
+    "prepublishOnly": "node scripts/check-dates.mjs --release && npm run typecheck && npm test && npm run build",
+    "check:dates": "node scripts/check-dates.mjs"
+  },
+  "dependencies": {
+    "adhan": "^4.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
