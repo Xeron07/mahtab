@@ -1,0 +1,49 @@
+<div class="intro">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1d2354"/><path d="M36 11a21 21 0 1 0 17 30A18 18 0 0 1 36 11z" fill="#f5dfa6"/><circle cx="46" cy="20" r="1.5" fill="#fff"/><circle cx="52" cy="29" r="1" fill="#fff"/></svg>
+  <h1>Mahtab</h1>
+  <p class="description">Bring Ramadan to your website with a live iftar and sehri countdown, a calendar that follows the moon, prayer times and gentle reminders.</p>
+  <ul class="links">
+    <li><a href="https://github.com/Xeron07/mahtab">Source</a></li>
+    <li><a href="https://github.com/Xeron07/mahtab/issues">Report an issue</a></li>
+    <li><a href="/shadcn/">shadcn/ui demo</a></li>
+  </ul>
+  <p>Use the ready-made widgets in any framework, or take the data and <a href="/your-own-design/">draw your own</a>.</p>
+</div>
+
+<section class="play" aria-label="Live demo">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Widget" data-tabs="view">
+      {{views}}
+    </div>
+    <div class="controls">
+      <label>Moment <select id="moment"><option value="2027-02-20T17:30:00">Before iftar</option><option value="2027-02-20T04:20:00">Before sehri ends</option><option value="2027-02-20T12:40:00">Midday</option><option value="2027-02-20T21:30:00">Night</option><option value="now">Right now</option></select></label>
+      <label>City <select id="city"><option value="dhaka">Dhaka</option></select></label>
+      <label>Language <select id="lang"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+      <label>Palette <select id="palette"><option value="moonlight">Moonlight</option><option value="garden">Garden</option><option value="ink">Ink</option></select></label>
+    </div>
+  </div>
+  {{stages}}
+</section>
+
+<section class="centre">
+  <h2 id="features">Made for the month, down to the minute</h2>
+  <p>The details a Ramadan widget has to get right are already taken care of.</p>
+  <ul class="cards">
+    <li>{{icon:moon}}<h3>Follows the moon sighting</h3><p>Dates stay marked as expected until the sighting is announced. Then every site updates by itself, even in tabs already open.</p></li>
+    <li>{{icon:clock}}<h3>Times you can trust</h3><p>Checked against published Islamic Foundation times for Dhaka, with methods for other countries and your own overrides.</p></li>
+    <li>{{icon:bell}}<h3>Gentle or firm reminders</h3><p>Soft messages that leave by themselves, or hard ones that wait for an answer. You choose the minutes.</p></li>
+    <li>{{icon:palette}}<h3>Your design or ours</h3><p>Web components, React hooks, shadcn/ui components, or plain data with no interface at all.</p></li>
+  </ul>
+</section>
+
+<section class="plain">
+  <h2 id="accessible">Accessible by default</h2>
+  <p>Every day is a button that reads out its date, sehri and iftar. Popups keep focus inside and close with <kbd>Esc</kbd>, and the sky stands still for visitors who prefer less motion. Read more on the <a href="/accessibility/">Accessibility</a> page.</p>
+</section>
+
+<section class="centre">
+  <h2 id="free">Free and open source</h2>
+  <p>Every feature is included under the MIT licence. Times are calculated on the visitor's device, and their coordinates are never sent anywhere.</p>
+  <div class="install">{{install}}</div>
+  <p class="actions"><a class="button solid" href="/quickstart/">Get started</a><a class="button" href="/widgets/">Explore all widgets</a></p>
+</section>

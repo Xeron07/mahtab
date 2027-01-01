@@ -95,8 +95,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "happy-dom": "^21.0.4",
+    "marked": "^18.4.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "shiki": "^4.8.3",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
